@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --df-navy: #1a2744;
+    --df-gold: #c8a84b;
+    --df-cream: #faf8f3;
+    --df-rust: #9b3a2a;
+    --df-green: #2d5016;
+    --df-gray: #6b7280;
+    --df-border: #e5ddd0;
+  }
+
+  body {
+    background-color: var(--df-cream);
+    color: #1a1a1a;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+}
+
+.swatch-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.15);
+  display: inline-block;
+  flex-shrink: 0;
+}
