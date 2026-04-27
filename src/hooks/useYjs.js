@@ -117,15 +117,28 @@ export function useCartItems() {
   const [items, setItems] = useState([])
 
   useEffect(() => {
-    setItems(getCartItems())
-    const handler = () => setItems(getCartItems())
-    cart.observe(handler)
-    const itemsArr = cart.get('items')
-    if (itemsArr) itemsArr.observe(handler)
-    return () => {
-      cart.unobserve(handler)
+    const read = () => setItems(getCartItems())
+    read()
+
+    let observedArr = null
+    const attachArrayObserver = () => {
       const arr = cart.get('items')
-      if (arr) arr.unobserve(handler)
+      if (arr === observedArr) return
+      if (observedArr) observedArr.unobserve(read)
+      observedArr = arr
+      if (observedArr) observedArr.observe(read)
+    }
+
+    const cartHandler = () => {
+      attachArrayObserver()
+      read()
+    }
+    cart.observe(cartHandler)
+    attachArrayObserver()
+
+    return () => {
+      cart.unobserve(cartHandler)
+      if (observedArr) observedArr.unobserve(read)
     }
   }, [])
 
