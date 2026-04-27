@@ -116,6 +116,15 @@ The local-first ecommerce series explores what it means to design systems that w
 
 ---
 
+## Known Limitations
+
+- **Not optimized for mobile** — designed and tested for desktop browsers. Tailwind's default responsive utilities are in place but no mobile-specific layout work has been done. Planned for a future phase.
+- **No real payment processing** — Stripe test mode only. Not production-ready.
+- **No email confirmation** — order record lives locally; no server-side order storage or email receipt.
+- **Shipping cost not calculated** — shown as "included" in the UI; real shipping integration is out of scope for this prototype.
+
+---
+
 ## License
 
 MIT — see LICENSE
